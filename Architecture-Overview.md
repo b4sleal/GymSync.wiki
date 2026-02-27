@@ -27,6 +27,7 @@ GymSync/
 │   ├── frontend/     (Client-side HTML/CSS/JS)
 │   └── backend/      (Node.js server, routes, controllers)
 ├── database/         (SQL scripts and design diagrams)
+├── .env              (Stores secret DB credentials and ports; NEVER commit to GitHub)
 ├── .gitignore        (Global git ignore rules (/node_modules, .env, etc)
 ├── README.md         (Project description)
 └── links.txt         (Required submission links)
@@ -77,7 +78,6 @@ backend/
 ├── controllers/  (Contains the business logic, connects routes to models)
 ├── routes/       (Maps URL endpoints to specific controller functions)
 ├── middleware/   (Functions that run before controllers [validation, authentication])
-├── .env          (Stores secret DB credentials and ports; NEVER commit to GitHub)
 ├── package.json  (Node.js dependencies like Express, PSQL, JWT, OAuth2)
 └── server.js     (The main entry point)
 ```

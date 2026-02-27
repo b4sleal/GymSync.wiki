@@ -18,7 +18,7 @@ The system is designed to be **modular and scalable**, allowing future integrati
 
 ## 2. High-Level Architecture
 
-<img width="1157" height="601" alt="High Level Architecture Diagram" src="https://github.com/user-attachments/assets/d086616f-dbbc-41db-b956-4eb78bbbd2b3" />
+<img alt="High Level Architecture Diagram" src="https://github.com/user-attachments/assets/d086616f-dbbc-41db-b956-4eb78bbbd2b3" />
 
 **File Structure:**
 ```

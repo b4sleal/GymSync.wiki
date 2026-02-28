@@ -1,6 +1,32 @@
 # Activity Log
 > Entries are ordered with the most recent at the top. Scroll down to view earlier entries.
 
+### Entry 2: Milestone 2 - Implementation of Authentication & Core Views
+**Date:** February 27, 2026  
+**Time:** 2:00 PM – 5:00 PM (180 minutes)  
+**Attendees:** Basleal Abshiro, Rusanth Pirabakaran, Kareem Chaudhry  
+**Purpose:** Implement user authentication, database persistence, and core application routing
+
+#### Summary
+- Successfully connected the front-end interfaces to the database for persistent data management
+- Developed and finalized the **Registration and Login pages**
+- Implemented database persistence for user accounts with validation:
+  - Prevented duplicate user registrations
+  - Added error handling for incorrect password entries during login
+- Configured routing to automatically navigate authenticated users directly to the Homepage
+- Discussed a **persistent navigation bar** allowing seamless switching between the Homepage, Workout Builder, and Planner
+- **Core Feature Implementation:**
+  - **Workout Creator:** Discussed an interface allowing users to make templates of workouts to reuse on their scheduler
+  - **Workout Planner:** Discussed scheduling functionality enabling users to pick which workouts happen on which days
+  - **Homepage:** Discussed the dashboard to display generic user information and the specific workouts assigned for that day
+  - **Docker:** Discussed using Docker to host the PostgreSQL database instance
+  - **Password Encryption**: Discussed adding the ability to encrypt saved passwords
+
+#### To improve data integrity and allow for a more flexible scheduling system, we discussed moving away from a single "Workouts" table:
+
+- **Workout Decomposition:** We split the workout data into a **WorkoutTemplates** table for general routine information (Title, Notes) and a **TemplateExercises** table for specific movement details (Sets, Reps), preventing data redundancy.
+- **Scheduling Layer:** We created a dedicated **Schedules** table that functions as a bridge, allowing users to map their reusable templates to specific days of the week or individual dates without duplicating the underlying exercise data.
+
 ---
 
 ### Entry 1: Milestone 2 - Planning & Design Meeting

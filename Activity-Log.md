@@ -1,6 +1,21 @@
 # Activity Log
 > Entries are ordered with the most recent at the top. Scroll down to view earlier entries.
 
+### Entry 3: Milestone 3 - Full-Stack Functionality & AI Integration
+**Date:** April 5, 2026  
+**Time:** 3:00 PM – 11:00 PM (480 minutes)  
+**Attendees:** Basleal Abshiro, Rusanth Pirabakaran, Kareem Chaudhry  
+**Purpose:** Finalize AI assistant integration, real-time social features, and advanced scheduling logic
+
+#### Summary
+- **AI Integration:** Successfully integrated the Google Gemini API. Developed the `assistantController` to provide contextual help based on the user's current page (Dashboard, Builder, or Planner).
+- **Social & Chat Features:** Implemented a real-time group chat system and "Spotter Request" functionality. Configured the backend to manage message persistence and retrieval of the latest community interactions.
+- **Advanced Scheduling:** Refined the `scheduleController` to include a server-side conflict detection algorithm. The system now calculates workout durations to prevent overlapping sessions and supports both recurring and one-time dates.
+- **Full-Stack Connectivity:** Verified the end-to-end workflow from the frontend interfaces to the PostgreSQL database, ensuring all CRUD operations for templates and schedules are functional.
+- **Security & Validation:** Implemented a centralized `validation.js` utility to sanitize all incoming API requests. Added strict ownership checks to ensure users can only modify or delete their own data.
+- **Database Finalization:** Updated the schema to include final constraints for the `Logs` and `Schedules` tables, enabling dynamic calculation of workout streaks and consistency metrics on the Dashboard.
+
+---
 ### Entry 2: Milestone 2 - Implementation of Authentication & Core Views
 **Date:** February 27, 2026  
 **Time:** 2:00 PM – 5:00 PM (180 minutes)  

@@ -1,37 +1,50 @@
-# Milestone 3: Full-Stack Functionality & AI Integration
+# Milestone 3: Full-Stack Functionality, AI Integration & Quality Assurance
 
 ## 1. Technical Implementation Summary
-**Current Progress:** This milestone represents the completion of the GymSync ecosystem, transitioning from simple data entry to a sophisticated, rule-based scheduling and assistance platform. We have moved beyond basic CRUD to implement "intelligent" features that manage user time and social interactions.
 
-* **Advanced Workout Planner:** The core of this milestone. We implemented a robust scheduling engine that handles recurring weekly routines, specific dates, and automated conflict detection.
-* **AI Integration:** Connected the Google Gemini API to provide a context-aware "GymSync Helper" that understands which part of the app the user is interacting with.
-* **Real-Time Social Layer:** Launched a group chat and live "Spotter Request" system to facilitate real-time student safety and motivation.
-* **Security Hygiene:** Integrated centralized server-side validation and ownership checks for every database transaction.
+**Current Progress:** This milestone represents the culmination of the GymSync application. We have successfully transitioned from foundational data entry and basic routing into a fully functional, production-ready application featuring rule-based scheduling, intelligent user assistance, and robust testing coverage.
 
-## 2. Feature Deep Dive: The GymSync Planner
-The Planner is the most technically complex component of Milestone 3, focusing on data integrity and user experience.
+* **Advanced Workout Planner:** Finalized a robust scheduling engine for managing recurring weekly routines, specific dates, and automated conflict detection.
+* **AI Integration:** Successfully connected the Google Gemini API to provide users with a context-aware "GymSync Helper" that adapts to their active page.
+* **Quality Assurance:** Integrated comprehensive automated backend testing using Jest and Supertest to ensure API reliability and secure data handling across the entire stack.
 
-### **Automated Conflict Detection**
-To ensure a reliable user workflow, the backend now prevents overlapping workouts. 
-* **Logic:** When a user attempts to schedule a workout, the `scheduleController` retrieves all existing schedules for that day. 
-* **Calculation:** The system converts "HH:MM" timestamps into absolute `start_minutes` and `end_minutes` (0–1439). It then runs a comparison algorithm to ensure the new time slot does not intersect with any current sessions.
-* **User Feedback:** If a conflict is found, the API returns a 400 error with a specific message, preventing "double-booking" in the database.
+## 2. Contextual AI Assistant
 
-### **Relational Mapping (Templates to Schedules)**
-We utilized a "One-to-Many" relational strategy to maximize efficiency:
-* **Reusable Blueprints:** Users create a `WorkoutTemplate` (e.g., "Heavy Leg Day"). 
-* **Flexible Mapping:** The Planner allows this single template to be mapped to multiple days (e.g., every Monday and Thursday) or a specific calendar date. 
-* **Data Integrity:** If a template is updated, all associated scheduled sessions update automatically, ensuring the user always sees their most current routine without redundant data entry.
+**State-Awareness:**
 
-## 3. Additional Features
+* Dynamic Interface Detection: The integrated assistant dynamically identifies the user's active interface (e.g., distinguishing between planner.html and workout-builder.html) to tailor its responses to the exact context of the user's current session.
 
-### **Contextual AI Assistant**
-* **State-Awareness:** The assistant identifies if the user is on the `planner.html` or `workout-builder.html` and adjusts its advice. For example, it can explain how to resolve a scheduling conflict or suggest exercises for a new template.
+**Dynamic Advice:**
 
-### **Social & Spotter System**
-* **Real-Time Requests:** The "Spotter Needed" toggle creates a live entry in the `SpotterRequests` table. This allows beginners to find assistance for heavy lifts, directly addressing the "gym anxiety" and safety goals defined in Milestone 1.
+* Actionable Support: Provides assistance directly related to the user's current task, such as explaining how to resolve scheduling conflicts in the planner or recommending specific exercises for newly created templates in the builder.
 
-## 4. Security & Quality Assurance
-* **Server-Side Validation:** Every input (email, workout duration, repetition count) is passed through a `validation.js` utility before hitting the PostgreSQL DB.
-* **Ownership Verification:** We implemented an `ensureTemplateOwnership` middleware. This prevents "ID-guessing" attacks, ensuring a user can only view, edit, or delete their own fitness data.
-* **Normalization:** The database remains in Third Normal Form (3NF), separating user accounts, exercise blueprints, and actual workout logs to minimize storage overhead.
+## 3. Core Feature Implementation
+
+**Automated Conflict Detection (The Planner):**
+
+* Conflict Prevention: The backend actively prevents overlapping workouts to ensure a reliable and realistic user scheduling workflow.
+* Algorithmic Logic: When a user attempts to schedule a workout, the scheduleController retrieves existing schedules, converts "HH:MM" timestamps into absolute start and end minutes (0–1439), and runs a precise comparison algorithm to prevent time-slot intersections.
+* User Feedback: Resolves overlaps by immediately rejecting conflicting API requests with a 400 error and returning a specific warning message to prevent double-booking.
+
+**Relational Mapping (Templates to Schedules):**
+
+* Reusable Blueprints: Enables users to define a baseline WorkoutTemplate (e.g., "Heavy Leg Day").
+* Flexible Mapping: Allows a single template to be mapped across multiple days or specific calendar dates utilizing an efficient One-to-Many relational database strategy.
+* Data Integrity: Ensures that any modifications to a base template automatically propagate to all associated scheduled sessions, eliminating redundant data entry.
+
+## 4. Database, Security & Quality Assurance
+
+**Automated Testing:**
+
+* Test Suites: Implemented backend API testing using Jest and Supertest running in a Node environment. Achieved a 100% pass rate (21/21 tests) across 5 distinct suites.
+* Test Coverage: Validated expected status codes, workflow state changes (CRUD operations), and error handling for malformed payloads and invalid IDs. Database calls were mocked to keep test runs fast and deterministic.
+
+**Server-Side Validation & Security:**
+
+* Input Sanitization: All incoming payload data is strictly processed through centralized validation prior to execution in the database.
+* Parameterization: Enforced safe parameterized SQL usage (e.g., $1, $2) in controllers to strictly prevent SQL injection vulnerabilities.
+* Ownership Verification: Utilizes custom ensureTemplateOwnership middleware to prevent ID-guessing attacks, guaranteeing users can exclusively view, modify, or delete their personal fitness data.
+
+**Database Normalization (PostgreSQL):**
+
+* Optimal Structure: The final database schema is strictly maintained in Third Normal Form (3NF). This carefully separates user accounts, exercise blueprints, and execution logs to minimize storage overhead, prevent data anomalies, and maximize query efficiency.

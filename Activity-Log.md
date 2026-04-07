@@ -9,7 +9,6 @@
 
 #### Summary
 - **AI Integration:** Successfully integrated the Google Gemini API. Developed the `assistantController` to provide contextual help based on the user's current page (Dashboard, Builder, or Planner).
-- **Social & Chat Features:** Implemented a real-time group chat system and "Spotter Request" functionality. Configured the backend to manage message persistence and retrieval of the latest community interactions.
 - **Advanced Scheduling:** Refined the `scheduleController` to include a server-side conflict detection algorithm. The system now calculates workout durations to prevent overlapping sessions and supports both recurring and one-time dates.
 - **Full-Stack Connectivity:** Verified the end-to-end workflow from the frontend interfaces to the PostgreSQL database, ensuring all CRUD operations for templates and schedules are functional.
 - **Security & Validation:** Implemented a centralized `validation.js` utility to sanitize all incoming API requests. Added strict ownership checks to ensure users can only modify or delete their own data.
